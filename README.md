@@ -10,19 +10,43 @@
 ## 一、系统架构
 
 ```mermaid
-flowchart LR
-  PDF["中英文学术 PDF<br/>(54 篇 / 1,304 页)"] --> Parser["文档解析与分块<br/>按需 OCR + 父子切块 + 长表重复表头 + BBox"]
-  Parser --> DB[("SQLite WAL 单文件库<br/>7,158 向量 + FTS5 + 356 引文边")]
-  Query["用户提问"] --> Guard["前置规则拦截 + 跨会话记忆召回"]
-  Guard --> Planner["LangGraph Planner<br/>按需加载 SKILL.md"]
-  Planner <--> Tools["10 个结构化工具<br/>只读并发 / GPU 串行 + ResultStore"]
-  Tools <--> Retriever["跨语种混合检索<br/>BGE-M3 + BM25/FTS5 + 分池 RRF + Reranker"]
-  Retriever <--> DB
-  Planner --> Synth["证据首尾重排合成"]
-  Synth --> Verify["角标越界检查 + 高风险数值 LLM 复核"]
-  Verify -->|"异常"| Revise["单轮修订节点"]
-  Verify -->|"通过"| UI["React 工作台<br/>PDF 原页 BBox 高亮 / 表格对比 / 草稿核查"]
-  Revise --> UI
+flowchart TB
+  subgraph Ingestion["1. 离线解析与入库层 (parsing/ + scripts/build_corpus.py)"]
+    direction LR
+    PDF["中英文学术 PDF<br/>54 篇 / 1,304 页"] --> Probe["页面健康探针<br/>按页检测扫描与乱码"]
+    Probe -->|"异常页"| OCR["RapidOCR 按需识别"]
+    Probe -->|"正常页"| PyMu["PyMuPDF 版面抽取<br/>长表 Markdown / 300DPI 插图 / BBox"]
+    OCR --> Chunk["父子双层分块<br/>2,042 父段落 / 7,158 子切片<br/>长表重复表头 + 参考文献 weight=0"]
+    PyMu --> Chunk
+    Chunk --> Embed["BGE-M3 向量编码<br/>1024 维 L2 归一化"]
+  end
+
+  subgraph Storage["2. 单文件存储与混合检索层 (storage/ + retrieval.py)"]
+    direction LR
+    DB[("SQLite WAL 单文件库<br/>parents · chunks(28MB NumPy)<br/>FTS5 索引 · 356 引文边 · 预存 BBox")]
+    Hybrid["跨语种混合检索<br/>双语扩展 + 精确内积 + BM25/FTS5<br/>中英文分池 RRF + BGE-Reranker 章节加权"]
+    DB <--> Hybrid
+  end
+
+  subgraph Agent["3. LangGraph 编排与控制层 (graph_agent/)"]
+    direction LR
+    Guard["前置规则护栏<br/>域外拒答 / 模糊澄清<br/>跨会话记忆召回"] --> Planner["LangGraph Planner<br/>按需加载 4 份 SKILL.md<br/>allowed_tools 白名单"]
+    Planner <--> Tools["10 个结构化工具<br/>只读并发 sem=4 / GPU 串行 sem=1<br/>ResultStore 分页回读 + AST 算术"]
+    Planner --> Synth["证据首尾重排合成"]
+    Synth --> Verify["角标越界检查 +<br/>高风险数值 LLM 复核"]
+    Verify -->|"异常 (非流式)"| Revise["单轮修订节点"]
+  end
+
+  subgraph App["4. 全栈工作台与评测层 (api_routers/ + frontend/ + scripts/run_eval.py)"]
+    direction LR
+    API["FastAPI + SSE 流式接口<br/>双路高亮 (预存 BBox / PyMuPDF 兜底)"] --> UI["React 19 研读工作台<br/>文献管理 · 溯源对话 · 对比矩阵 · 草稿核查"]
+    Eval["评测体系<br/>48 题四臂检索消融 · 20 样本高亮抽测<br/>9 类端到端验收 · 40 项 pytest 单测"]
+  end
+
+  Embed --> DB
+  Tools <--> Hybrid
+  Verify -->|"通过"| API
+  Revise --> API
 ```
 
 ### 核心实现
@@ -47,7 +71,36 @@ flowchart LR
 
 ---
 
-## 二、目录结构
+## 二、界面与功能演示
+
+### 1. 文献库管理与筛选工作台
+54 篇中英文学术文献与期刊/主题标签、状态筛选及单篇入口：
+
+![文献库工作台](docs/demo/01_library_workbench.png)
+
+### 2. LangGraph 多步对比问答与忠实度核查
+自动加载 `comparative-analysis` Skill 并拆解多路检索，输出 GFM 对比表、可比性口径说明、Trace 信息（服务端前缀缓存命中/耗时/费用/忠实度核查状态）与带章节角色标签的来源证据：
+
+![溯源对话对比表与忠实度核查](docs/demo/02_chat_agent_trace.png)
+
+### 3. PDF 原页预存 BBox 高亮定位
+点击正文 `[1]` 引用徽章直跳对应 PDF 物理页（双栏排版第 6 页），并叠加黄色预存 BBox 坐标框精准标出支撑段落，支持 BibTeX 复制与图表资产查看：
+
+![PDF 原页 BBox 精准高亮](docs/demo/03_pdf_bbox_highlight.png)
+
+### 4. 四维文献对比矩阵抽取
+针对多篇选定论文结构化抽取「数据源与分辨率、核心方法与流程、统计/评价口径、验证与局限」四维对比表，每个单元格附带可点击直跳原文的页码按钮并支持 Markdown/CSV 导出：
+
+![文献对比矩阵](docs/demo/04_writing_matrix.png)
+
+### 5. 草稿逐句一手支撑与 LLM 事实冲突检测
+针对科研草稿逐句区分「一手正文支撑 / 疑似引言转引风险 / 证据偏弱」，并通过 LLM 二次事实核对识别数值或结论一致（`entailed`）与篡改冲突（`contradicted`）：
+
+![草稿引用核查与事实冲突检测](docs/demo/05_writing_audit.png)
+
+---
+
+## 三、目录结构
 
 ```text
 scholar-rag/
@@ -63,6 +116,7 @@ scholar-rag/
 │   └── providers/                 # 本地 LLM 缓存模块、Token 统计与 GPU 显存守卫
 ├── skills/                        # 4 份任务规范 (SKILL.md)
 ├── frontend/                      # React 19 + TypeScript + Zustand + Tailwind 前端
+├── docs/demo/                     # 实机运行界面与功能演示截图
 ├── scripts/
 │   ├── build_corpus.py            # 全量 PDF 解析建库与质量统计
 │   ├── build_chunk_qrels.py       # 多路池化 48 题切片真值构建与原文引文校验
@@ -73,7 +127,7 @@ scholar-rag/
 
 ---
 
-## 三、评测结果
+## 四、评测结果
 
 ### 1. 离线四臂检索消融（48 题全集，无 API 费用）
 基于 48 道科研查询（Dev 24 + Test 24，其中 40 题不含作者/年份提示），通过多路召回池化与 DeepSeek 辅助分级（TREC 0/1/2，507 条标注原文短句 100% 逐字校验）构建切片级评测集：
@@ -94,7 +148,7 @@ scholar-rag/
 
 ---
 
-## 四、快速启动与评测复现
+## 五、快速启动与评测复现
 
 ```bash
 # 1. 运行全部 40 项后端单测与接口测试
