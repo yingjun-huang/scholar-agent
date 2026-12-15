@@ -71,43 +71,20 @@
 ## 系统架构
 
 ```mermaid
-flowchart TB
-  subgraph Ingestion["1. 离线解析与入库层 (parsing/ + scripts/build_corpus.py)"]
-    direction LR
-    PDF["中英文学术 PDF<br/>54 篇 / 1,304 页"] --> Probe["按页质量检测<br/>识别扫描页与乱码页"]
-    Probe -->|"异常页"| OCR["RapidOCR 按需识别"]
-    Probe -->|"正常页"| PyMu["PyMuPDF 版面抽取<br/>长表 Markdown / 300DPI 插图 / BBox"]
-    OCR --> Chunk["父子双层分块<br/>2,042 父段落 / 7,158 子切片<br/>长表重复表头 + 参考文献 weight=0"]
-    PyMu --> Chunk
-    Chunk --> Embed["BGE-M3 向量编码<br/>1024 维 L2 归一化"]
-  end
+flowchart LR
+    PDF["学术 PDF<br/>54 篇 / 1,304 页"] --> Parse["解析与父子分块<br/>按需 OCR · 长表重表头"]
+    Parse --> DB[("SQLite WAL<br/>28MB 向量 · FTS5<br/>BBox · 引文边")]
 
-  subgraph Storage["2. 单文件存储与混合检索层 (storage/ + retrieval.py)"]
-    direction LR
-    DB[("SQLite WAL 单文件库<br/>parents · chunks(28MB NumPy)<br/>FTS5 索引 · 356 引文边 · 预存 BBox")]
-    Hybrid["跨语种混合检索<br/>双语扩展 + 精确内积 + BM25/FTS5<br/>中英文分别召回 RRF + BGE-Reranker 章节加权"]
-    DB <--> Hybrid
-  end
-
-  subgraph Agent["3. LangGraph 编排与控制层 (graph_agent/)"]
-    direction LR
-    Guard["前置规则拦截<br/>域外拒答 / 模糊澄清<br/>跨会话记忆召回"] --> Planner["LangGraph Planner<br/>按需加载 4 份 SKILL.md<br/>allowed_tools 白名单"]
-    Planner <--> Tools["10 个结构化工具<br/>只读并发 sem=4 / GPU 串行 sem=1<br/>ResultStore 分页回读 + AST 算术"]
-    Planner --> Synth["证据重排与答案生成"]
-    Synth --> Verify["角标越界检查 +<br/>高风险数值 LLM 复核"]
-    Verify -->|"异常 (非流式)"| Revise["单轮自动修正"]
-  end
-
-  subgraph App["4. 全栈工作台与评测层 (api_routers/ + frontend/ + scripts/run_eval.py)"]
-    direction LR
-    API["FastAPI + SSE 流式接口<br/>预存 BBox + PyMuPDF 文本兜底高亮"] --> UI["React 19 研读工作台<br/>文献管理 · 溯源对话 · 对比矩阵 · 草稿核查"]
-    Eval["评测体系<br/>48 题 4 组检索消融 · 20 样本高亮抽测<br/>9 类端到端验收 · 40 项 pytest 单测"]
-  end
-
-  Embed --> DB
-  Tools <--> Hybrid
-  Verify -->|"通过"| API
-  Revise --> API
+    U["用户提问"] --> Guard["前置拦截<br/>拒答 · 澄清 · 记忆"]
+    Guard --> Plan["LangGraph Planner<br/>按需加载 Skill"]
+    Plan <--> Tools["10 个工具<br/>只读并发 · GPU 串行"]
+    Tools <--> Ret["跨语种混合检索<br/>分池 RRF · Reranker"]
+    Ret <--> DB
+    Plan --> Gen["证据重排生成"]
+    Gen --> Verify["角标与数值复核"]
+    Verify -- "异常 (非流式)" --> Revise["单轮修正"]
+    Verify -- 通过 --> UI["FastAPI / SSE<br/>React 高亮工作台"]
+    Revise --> UI
 ```
 
 一次问答请求先经过前置规则拦截（过滤域外提问与过宽泛提问，并召回跨会话研究偏好），再进入 LangGraph 状态图按需加载 `SKILL.md` 并循环调用工具：检索工具走 `双语扩展 -> NumPy 精确向量 + BM25/FTS5 -> 中英文分别 RRF -> BGE-Reranker 章节加权（Methods ×1.12 / Results ×1.10 / Abstract ×1.03 / Introduction ×0.88）` 并回填父段落上下文；表格精读、引文统计与 AST 算术结果写入 `ResultStore`；最终按 Token 预算组织证据生成回答，并执行引用角标越界检查与高风险数值 LLM 复核。
