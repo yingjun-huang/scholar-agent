@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/uploads/
+data/assets/
+data/backups/
+data/qdrant/
+_archive/
+*.log
+frontend/node_modules/
+frontend/dist/

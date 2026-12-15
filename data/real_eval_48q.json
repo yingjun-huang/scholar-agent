@@ -1,0 +1,2490 @@
+[
+  {
+    "id": "D01",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "有哪些文献用到了分水岭做浮冰分离？它们怎么确定参数、用了哪些后处理规则？",
+    "expected_any_of": [
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Ren",
+        "2015"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_61dc1814c943_p004_0048",
+      "doc_61dc1814c943_p004_0042",
+      "doc_846f3e1b08a7_p003_0033",
+      "doc_846f3e1b08a7_p003_0031",
+      "doc_0b7628dec4a6_p048_0137"
+    ],
+    "partial_chunk_ids": [
+      "doc_6b47a26dca1c_p004_0031",
+      "doc_530c6659f56e_p003_0022",
+      "doc_e4b59af71a5b_p002_0022",
+      "doc_aa70a3c737ac_p014_0037",
+      "doc_0b7628dec4a6_p048_0136",
+      "doc_0b7628dec4a6_p048_0135",
+      "doc_ee0408ff1150_p012_0025"
+    ]
+  },
+  {
+    "id": "D02",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "为了解决分水岭过分割，前人在后处理中使用了哪些凸度、长度或形态过滤规则来合并碎裂浮冰？",
+    "expected_any_of": [
+      [
+        "Hwang 等 (2017a)"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Hwang",
+        "2017"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_b8b541d7b22f_p004_0039",
+      "doc_b8b541d7b22f_p019_0167",
+      "doc_ba557f17acec_p005_0041",
+      "doc_ba557f17acec_p006_0046",
+      "doc_c6bc98aeb0fd_p007_0067",
+      "doc_c6bc98aeb0fd_p016_0133"
+    ],
+    "partial_chunk_ids": [
+      "doc_c9b3db0fe29d_p001_0001",
+      "doc_c9b3db0fe29d_p002_0014",
+      "doc_ba557f17acec_p004_0037",
+      "doc_c6bc98aeb0fd_p015_0131",
+      "doc_e4b59af71a5b_p002_0022",
+      "doc_aa70a3c737ac_p014_0037",
+      "doc_ee0408ff1150_p005_0003",
+      "doc_ee0408ff1150_p041_0098"
+    ]
+  },
+  {
+    "id": "D16",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "浮冰分割后处理规则背后的物理依据和几何约束怎么解释？前人是否通过实验统计过消除的过分割边界？",
+    "expected_any_of": [
+      [
+        "Dumas-Lefebvre",
+        "2023"
+      ],
+      [
+        "Hwang 等 (2017a)"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Dumas-Lefebvre",
+        "2023"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_b8b541d7b22f_p004_0039",
+      "doc_b8b541d7b22f_p013_0123",
+      "doc_b8b541d7b22f_p019_0167"
+    ],
+    "partial_chunk_ids": [
+      "doc_9d9b973292b3_p006_0060",
+      "doc_b8b541d7b22f_p004_0037",
+      "doc_61dc1814c943_p004_0048",
+      "doc_61dc1814c943_p004_0042",
+      "doc_c9b3db0fe29d_p001_0001",
+      "doc_c9b3db0fe29d_p001_0002",
+      "doc_c9b3db0fe29d_p002_0014",
+      "doc_846f3e1b08a7_p003_0033",
+      "doc_ba557f17acec_p004_0037",
+      "doc_ba557f17acec_p006_0046",
+      "doc_ba557f17acec_p010_0080",
+      "doc_c6bc98aeb0fd_p015_0131",
+      "doc_aa70a3c737ac_p014_0037",
+      "doc_aa70a3c737ac_p039_0091",
+      "doc_aa70a3c737ac_p039_0092",
+      "doc_0b7628dec4a6_p042_0123",
+      "doc_0b7628dec4a6_p050_0144",
+      "doc_ee0408ff1150_p012_0025",
+      "doc_ee0408ff1150_p014_0033"
+    ]
+  },
+  {
+    "id": "D17",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "SAR 影像在冰水分类与浮冰分割中如何开展预处理降噪及纹理特征输入设计？",
+    "expected_any_of": [
+      [
+        "Hwang 等 (2017a)"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Ren",
+        "2015"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ],
+      [
+        "李伟",
+        "2019"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_b8b541d7b22f_p002_0026",
+      "doc_b8b541d7b22f_p012_0109",
+      "doc_530c6659f56e_p004_0030",
+      "doc_c9b3db0fe29d_p004_0021",
+      "doc_3d7ff92c8cb7_p005_0047",
+      "doc_ba557f17acec_p003_0028",
+      "doc_89fc474c3fe9_p003_0032",
+      "doc_aa70a3c737ac_p019_0049",
+      "doc_c1573ef6b81c_p031_0098",
+      "doc_ee0408ff1150_p014_0033",
+      "doc_cafefa3e4f14_p035_0119"
+    ],
+    "partial_chunk_ids": [
+      "doc_415414e5a3ff_p005_0033",
+      "doc_b8b541d7b22f_p002_0019",
+      "doc_c9b3db0fe29d_p001_0001",
+      "doc_89fc474c3fe9_p003_0034",
+      "doc_89fc474c3fe9_p005_0050",
+      "doc_aa70a3c737ac_p014_0036",
+      "doc_ee0408ff1150_p017_0037",
+      "doc_cafefa3e4f14_p017_0074",
+      "doc_cafefa3e4f14_p017_0073"
+    ]
+  },
+  {
+    "id": "D18",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "浮冰分割相关文献中是否都做了实例级分割准确性验证？如果缺少逐块真值，常用什么替代验证思路？",
+    "expected_any_of": [
+      [
+        "Chai",
+        "2021"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Passerotti",
+        "2026"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Wang",
+        "2024"
+      ],
+      [
+        "Passerotti",
+        "2026"
+      ],
+      [
+        "Chai",
+        "2021"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_71efab5add0c_p013_0107",
+      "doc_ba557f17acec_p013_0101",
+      "doc_c6bc98aeb0fd_p010_0094",
+      "doc_c6bc98aeb0fd_p014_0124",
+      "doc_aa70a3c737ac_p031_0075"
+    ],
+    "partial_chunk_ids": [
+      "doc_c0001414b5ce_p001_0003",
+      "doc_61dc1814c943_p004_0048",
+      "doc_530c6659f56e_p014_0097",
+      "doc_530c6659f56e_p015_0100",
+      "doc_71efab5add0c_p001_0003",
+      "doc_aa70a3c737ac_p039_0092",
+      "doc_0b7628dec4a6_p030_0093"
+    ]
+  },
+  {
+    "id": "D19",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "当单景影像拟合浮冰数量较少，或浮冰跨越图像边界与 NoData 无效区域截断时，文献通常怎么处理？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p004_0029",
+      "doc_c1573ef6b81c_p072_0205",
+      "doc_0b7628dec4a6_p050_0143"
+    ],
+    "partial_chunk_ids": [
+      "doc_ee0408ff1150_p005_0003",
+      "doc_ee0408ff1150_p014_0033"
+    ]
+  },
+  {
+    "id": "D20",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "FSD 幂律统计中面积或直径区间的上下限通常依据什么客观条件来设定？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p001_0002",
+      "doc_d0b0c63d848f_p005_0050",
+      "doc_d0b0c63d848f_p007_0066",
+      "doc_6b47a26dca1c_p006_0042",
+      "doc_48c0cc8caf1d_p006_0055",
+      "doc_3d7ff92c8cb7_p010_0083",
+      "doc_0b7628dec4a6_p069_0190"
+    ],
+    "partial_chunk_ids": [
+      "doc_48c0cc8caf1d_p003_0022",
+      "doc_3d7ff92c8cb7_p011_0086",
+      "doc_89fc474c3fe9_p010_0109",
+      "doc_aa70a3c737ac_p036_0084",
+      "doc_aa70a3c737ac_p041_0094",
+      "doc_c1573ef6b81c_p072_0205"
+    ]
+  },
+  {
+    "id": "D21",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "不同传感器空间分辨率差异以及图像重采样降尺度如何影响浮冰提取结果与尺度参数敏感性？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Hwang",
+        "2022"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2022"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Buckley",
+        "2024"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p001_0002",
+      "doc_61dc1814c943_p004_0045",
+      "doc_03cc0f3db8b5_p005_0044",
+      "doc_03cc0f3db8b5_p013_0106",
+      "doc_3d7ff92c8cb7_p008_0067",
+      "doc_3d7ff92c8cb7_p008_0068",
+      "doc_3d7ff92c8cb7_p009_0073"
+    ],
+    "partial_chunk_ids": [
+      "doc_b8b541d7b22f_p009_0090",
+      "doc_03cc0f3db8b5_p009_0074",
+      "doc_48c0cc8caf1d_p008_0080",
+      "doc_48c0cc8caf1d_p012_0114",
+      "doc_c1573ef6b81c_p028_0092",
+      "doc_c1573ef6b81c_p082_0236",
+      "doc_0b7628dec4a6_p026_0079",
+      "doc_cafefa3e4f14_p044_0138"
+    ]
+  },
+  {
+    "id": "D03",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "FSD 拟合中为什么用最大似然估计（MLE）替代对数分箱最小二乘法（LSF）？",
+    "expected_any_of": [
+      [
+        "Clauset",
+        "2009"
+      ],
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ],
+      [
+        "Virkar",
+        "2014"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Clauset",
+        "2009"
+      ],
+      [
+        "Virkar",
+        "2014"
+      ],
+      [
+        "Hwang",
+        "2017"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_b73aede05194_p005_0033",
+      "doc_d0b0c63d848f_p007_0064",
+      "doc_84f74a27553b_p005_0047",
+      "doc_3d7ff92c8cb7_p006_0054",
+      "doc_c9ba0f5e7f39_p002_0031",
+      "doc_c9ba0f5e7f39_p002_0030",
+      "doc_844564af3b2c_p009_0050"
+    ],
+    "partial_chunk_ids": [
+      "doc_d0b0c63d848f_p007_0068",
+      "doc_48c0cc8caf1d_p004_0032",
+      "doc_48c0cc8caf1d_p012_0122",
+      "doc_3d7ff92c8cb7_p006_0055",
+      "doc_844564af3b2c_p007_0038"
+    ]
+  },
+  {
+    "id": "D04",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "有限区间截断下海冰浮冰尺寸的累积分布（CCDF）为什么在大尺度端会向下弯曲？怎么区分截断假象与双幂律？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Zhang 等 (2015)"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p006_0056",
+      "doc_48c0cc8caf1d_p005_0043",
+      "doc_48c0cc8caf1d_p005_0042",
+      "doc_dd7154e6603d_p009_0083",
+      "doc_dd7154e6603d_p014_0122",
+      "doc_c1573ef6b81c_p072_0205",
+      "doc_0b7628dec4a6_p069_0190"
+    ],
+    "partial_chunk_ids": [
+      "doc_48c0cc8caf1d_p007_0071",
+      "doc_aa70a3c737ac_p039_0093",
+      "doc_0b7628dec4a6_p069_0189",
+      "doc_0b7628dec4a6_p071_0194"
+    ]
+  },
+  {
+    "id": "D05",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "Clauset 的 KS 拟合优度检验在经验数据幂律分布检验中是如何计算和判定拒斥的？",
+    "expected_any_of": [
+      [
+        "Clauset",
+        "2009"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ],
+      [
+        "Virkar",
+        "2014"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Clauset",
+        "2009"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Virkar",
+        "2014"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_61dc1814c943_p004_0050",
+      "doc_3d7ff92c8cb7_p007_0059",
+      "doc_3d7ff92c8cb7_p007_0058",
+      "doc_c9ba0f5e7f39_p006_0042",
+      "doc_844564af3b2c_p010_0056",
+      "doc_aa70a3c737ac_p041_0094"
+    ],
+    "partial_chunk_ids": [
+      "doc_b73aede05194_p013_0089",
+      "doc_b73aede05194_p014_0099",
+      "doc_48c0cc8caf1d_p004_0036",
+      "doc_3d7ff92c8cb7_p006_0056",
+      "doc_844564af3b2c_p013_0074"
+    ]
+  },
+  {
+    "id": "D08",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "平均卡尺直径（MCD）与等效圆直径在计算浮冰尺寸时各自是如何定义的，二者存在什么系统差异？",
+    "expected_any_of": [
+      [
+        "Rothrock",
+        "1984"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Rothrock",
+        "1984"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Hwang",
+        "2017"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_3d7ff92c8cb7_p004_0036",
+      "doc_7ab231047a07_p010_0029",
+      "doc_c6bc98aeb0fd_p012_0112",
+      "doc_aa70a3c737ac_p030_0073"
+    ],
+    "partial_chunk_ids": [
+      "doc_866db5514368_p002_0025",
+      "doc_31758b4b68c2_p010_0078",
+      "doc_3d7ff92c8cb7_p005_0050",
+      "doc_c1573ef6b81c_p052_0146",
+      "doc_0b7628dec4a6_p051_0145"
+    ]
+  },
+  {
+    "id": "D09",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "合成孔径雷达（SAR）与高分辨率光学影像在浮冰提取与冰水分割中各自面临什么噪声或云雾干扰挑战？",
+    "expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Hwang 等 (2017a)"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Ren",
+        "2015"
+      ],
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Ren",
+        "2015"
+      ],
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "Denton",
+        "2022"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_df4e0123a160_p007_0065",
+      "doc_c9b3db0fe29d_p001_0005",
+      "doc_c9b3db0fe29d_p001_0001",
+      "doc_c9b3db0fe29d_p001_0008",
+      "doc_89fc474c3fe9_p001_0001"
+    ],
+    "partial_chunk_ids": [
+      "doc_c0001414b5ce_p001_0010",
+      "doc_b8b541d7b22f_p012_0109",
+      "doc_530c6659f56e_p002_0010",
+      "doc_89fc474c3fe9_p002_0015",
+      "doc_aa70a3c737ac_p014_0035",
+      "doc_aa70a3c737ac_p019_0049",
+      "doc_0b7628dec4a6_p029_0090",
+      "doc_ee0408ff1150_p011_0022",
+      "doc_ee0408ff1150_p011_0021"
+    ]
+  },
+  {
+    "id": "D10",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "对于小于 1 米的极小浮冰，内部融化与孔隙率增加如何导致结构强度下降和波浪连锁碎裂？",
+    "expected_any_of": [
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Toyota",
+        "2025"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "Roach",
+        "2018"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_c9ba0f5e7f39_p008_0057",
+      "doc_c9ba0f5e7f39_p008_0059",
+      "doc_c9ba0f5e7f39_p010_0082"
+    ],
+    "partial_chunk_ids": [
+      "doc_866db5514368_p006_0055",
+      "doc_7ab1299d90a8_p011_0028",
+      "doc_7ab231047a07_p021_0063",
+      "doc_dd7154e6603d_p005_0048",
+      "doc_c1573ef6b81c_p046_0130",
+      "doc_cafefa3e4f14_p052_0159"
+    ]
+  },
+  {
+    "id": "D11",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "针对短期强风、气旋或海浪破碎案例，文献如何利用多时相或重复观测影像展开动力学破碎机制讨论？",
+    "expected_any_of": [
+      [
+        "Arntsen",
+        "2015"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Kohout",
+        "2014"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Kohout",
+        "2014"
+      ],
+      [
+        "Arntsen",
+        "2015"
+      ],
+      [
+        "Holt",
+        "2001"
+      ],
+      [
+        "Wang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_201c125e3f42_p001_0003",
+      "doc_201c125e3f42_p004_0029",
+      "doc_61dc1814c943_p007_0067",
+      "doc_61dc1814c943_p012_0111",
+      "doc_61dc1814c943_p013_0117"
+    ],
+    "partial_chunk_ids": [
+      "doc_201c125e3f42_p002_0013",
+      "doc_9d9b973292b3_p001_0009",
+      "doc_c6ff04166c2d_p003_0026",
+      "doc_82233772b0c9_p002_0019",
+      "doc_aa70a3c737ac_p046_0106",
+      "doc_aa70a3c737ac_p046_0104",
+      "doc_aa70a3c737ac_p054_0117",
+      "doc_c1573ef6b81c_p071_0202",
+      "doc_0b7628dec4a6_p037_0111"
+    ]
+  },
+  {
+    "id": "D22",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "在南极边缘冰区（Antarctic MIZ）冬季扩张与波浪破碎期间，饼状冰或碎冰的尺寸与形状呈现什么分布特征？",
+    "expected_any_of": [
+      [
+        "Alberello",
+        "2019"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "Womack",
+        "2024"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Alberello",
+        "2019"
+      ],
+      [
+        "Herman",
+        "2021"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "Bennetts",
+        "2017"
+      ],
+      [
+        "Womack",
+        "2024"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_197078948a96_p001_0004",
+      "doc_7ab231047a07_p003_0003",
+      "doc_bae60bdde78e_p001_0009"
+    ],
+    "partial_chunk_ids": [
+      "doc_197078948a96_p002_0015",
+      "doc_201c125e3f42_p001_0004",
+      "doc_3549990c9f37_p001_0002",
+      "doc_3549990c9f37_p002_0012",
+      "doc_0a4fb7d98e54_p001_0007",
+      "doc_0a4fb7d98e54_p001_0001",
+      "doc_03cc0f3db8b5_p002_0008",
+      "doc_71efab5add0c_p001_0006",
+      "doc_7ab231047a07_p003_0002",
+      "doc_7ab231047a07_p027_0080",
+      "doc_aa70a3c737ac_p011_0026",
+      "doc_aa70a3c737ac_p015_0039"
+    ]
+  },
+  {
+    "id": "D06",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "浮冰周长密度（FPD）是如何定义的？它与海冰侧向融化和模式预报高估有何关系？",
+    "expected_any_of": [
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Bateson",
+        "2020"
+      ],
+      [
+        "Horvat (2022)"
+      ],
+      [
+        "Horvat",
+        "2019"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Wang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_909dac270d49_p007_0085",
+      "doc_3549990c9f37_p007_0055",
+      "doc_88fa700615e5_p004_0040",
+      "doc_846f3e1b08a7_p005_0054",
+      "doc_846f3e1b08a7_p005_0055"
+    ],
+    "partial_chunk_ids": [
+      "doc_aa70a3c737ac_p011_0027",
+      "doc_c1573ef6b81c_p081_0230",
+      "doc_c1573ef6b81c_p082_0235",
+      "doc_0b7628dec4a6_p056_0156",
+      "doc_0b7628dec4a6_p081_0226",
+      "doc_cafefa3e4f14_p054_0163"
+    ]
+  },
+  {
+    "id": "D07",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "提取圆度、长短轴比、坚实度（solidity）等单体浮冰形态学指标后，文献通常用来揭示什么季节演化或破碎意义？",
+    "expected_any_of": [
+      [
+        "Hwang",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李伟",
+        "2019"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ],
+      [
+        "Gherardi",
+        "2015"
+      ],
+      [
+        "Toyota",
+        "2011"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_6b47a26dca1c_p007_0051",
+      "doc_c1573ef6b81c_p052_0145",
+      "doc_0b7628dec4a6_p005_0004",
+      "doc_0b7628dec4a6_p056_0159",
+      "doc_cafefa3e4f14_p054_0163"
+    ],
+    "partial_chunk_ids": [
+      "doc_201c125e3f42_p001_0001",
+      "doc_df4e0123a160_p001_0002",
+      "doc_03cc0f3db8b5_p013_0110",
+      "doc_6b47a26dca1c_p007_0050",
+      "doc_48aa17c85992_p011_0078",
+      "doc_7ab231047a07_p025_0075",
+      "doc_aa70a3c737ac_p015_0040",
+      "doc_aa70a3c737ac_p046_0104",
+      "doc_aa70a3c737ac_p054_0117",
+      "doc_c1573ef6b81c_p064_0177",
+      "doc_0b7628dec4a6_p059_0166"
+    ]
+  },
+  {
+    "id": "D12",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "在分析浮冰尺寸分布参数与海冰密集度（SIC）的关系时，文献采用何种来源的 SIC 数据来研究冰水环境影响？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Buckley",
+        "2024"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p002_0021",
+      "doc_d0b0c63d848f_p002_0022",
+      "doc_846f3e1b08a7_p003_0035",
+      "doc_846f3e1b08a7_p010_0092",
+      "doc_aa70a3c737ac_p020_0051"
+    ],
+    "partial_chunk_ids": [
+      "doc_846f3e1b08a7_p007_0077",
+      "doc_aa70a3c737ac_p051_0110",
+      "doc_0b7628dec4a6_p066_0184"
+    ]
+  },
+  {
+    "id": "D23",
+    "split": "dev",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "在大样本逐景 FSD 统计分析中，文献如何报告跨场景中位数/分位数或处理影像空间重叠自相关问题？",
+    "expected_any_of": [
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Yang",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Wang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_48c0cc8caf1d_p004_0039",
+      "doc_89fc474c3fe9_p007_0077"
+    ],
+    "partial_chunk_ids": [
+      "doc_b8b541d7b22f_p020_0176",
+      "doc_48c0cc8caf1d_p001_0003",
+      "doc_48c0cc8caf1d_p001_0004",
+      "doc_48c0cc8caf1d_p003_0029",
+      "doc_48c0cc8caf1d_p003_0027",
+      "doc_3d7ff92c8cb7_p001_0004",
+      "doc_3d7ff92c8cb7_p010_0082",
+      "doc_151ea8f5f447_p011_0032",
+      "doc_846f3e1b08a7_p007_0075",
+      "doc_846f3e1b08a7_p009_0090"
+    ]
+  },
+  {
+    "id": "D13",
+    "split": "dev",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "Zhang 和 Hughes 2023 自己采用的弱监督深度学习浮冰分割方案是什么？",
+    "expected_any_of": [
+      [
+        "Zhang",
+        "2023"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Zhang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_c6bc98aeb0fd_p001_0003"
+    ],
+    "partial_chunk_ids": [
+      "doc_71efab5add0c_p002_0024",
+      "doc_c6bc98aeb0fd_p006_0065",
+      "doc_0b7628dec4a6_p030_0093"
+    ]
+  },
+  {
+    "id": "D14",
+    "split": "dev",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "Denton 和 Timmermans 2022 在加拿大海盆研究中如何设定统计区间上下限并剔除融池伪影？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p004_0030",
+      "doc_d0b0c63d848f_p004_0042",
+      "doc_d0b0c63d848f_p005_0047"
+    ],
+    "partial_chunk_ids": [
+      "doc_df4e0123a160_p002_0023",
+      "doc_d0b0c63d848f_p005_0045",
+      "doc_d0b0c63d848f_p005_0052",
+      "doc_d0b0c63d848f_p006_0060",
+      "doc_ba557f17acec_p001_0009"
+    ]
+  },
+  {
+    "id": "D15",
+    "split": "dev",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "李钦岚 2017 针对极化 SAR 流冰区大块接触性浮冰分离如何用凸包周长和纹理特征切断弱连接？",
+    "expected_any_of": [
+      [
+        "李钦岚",
+        "2017"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "李钦岚",
+        "2017"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_ee0408ff1150_p041_0098",
+      "doc_ee0408ff1150_p073_0170"
+    ],
+    "partial_chunk_ids": [
+      "doc_ee0408ff1150_p005_0003",
+      "doc_ee0408ff1150_p008_0016",
+      "doc_ee0408ff1150_p015_0035",
+      "doc_ee0408ff1150_p016_0036",
+      "doc_ee0408ff1150_p061_0147",
+      "doc_ee0408ff1150_p072_0167"
+    ]
+  },
+  {
+    "id": "D24",
+    "split": "dev",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "Hutter 和 Bitz 2026 如何利用 SAR 影像将浮冰尺寸演变与海冰形变历史联系起来？",
+    "expected_any_of": [
+      [
+        "Hutter",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hutter",
+        "2026"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_415414e5a3ff_p003_0016",
+      "doc_415414e5a3ff_p003_0020",
+      "doc_415414e5a3ff_p016_0112"
+    ],
+    "partial_chunk_ids": []
+  },
+  {
+    "id": "T03",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "如何利用距离变换结合梯度矢量流（GVF Snake）主动轮廓模型自动定位种子点并收敛粘连浮冰边界？",
+    "expected_any_of": [
+      [
+        "Passerotti",
+        "2026"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Zhang和Skjetne (2015)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Zhang",
+        "2015"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Passerotti",
+        "2026"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_71efab5add0c_p009_0073",
+      "doc_c6bc98aeb0fd_p004_0038",
+      "doc_c6bc98aeb0fd_p004_0039",
+      "doc_e4b59af71a5b_p001_0003",
+      "doc_e4b59af71a5b_p005_0051"
+    ],
+    "partial_chunk_ids": [
+      "doc_71efab5add0c_p007_0060",
+      "doc_ba557f17acec_p004_0037",
+      "doc_c6bc98aeb0fd_p007_0070",
+      "doc_e4b59af71a5b_p005_0048"
+    ]
+  },
+  {
+    "id": "T04",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "基于 Segment Anything Model（SAM）的视觉基础模型在近景海冰浮冰分割中如何与其他方法结合修正边界？",
+    "expected_any_of": [
+      [
+        "Passerotti",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Passerotti",
+        "2026"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_71efab5add0c_p017_0145"
+    ],
+    "partial_chunk_ids": [
+      "doc_71efab5add0c_p001_0011",
+      "doc_71efab5add0c_p016_0143",
+      "doc_89fc474c3fe9_p002_0023",
+      "doc_89fc474c3fe9_p002_0024"
+    ]
+  },
+  {
+    "id": "T05",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "针对 SAR 图像斑点噪声导致浮冰边缘模糊，如何将卷积条件随机场（Conv-CRF）接入 U-Net 进行端到端边缘细化？",
+    "expected_any_of": [
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Yang",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Yang",
+        "2026"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_530c6659f56e_p001_0003",
+      "doc_530c6659f56e_p008_0050"
+    ],
+    "partial_chunk_ids": [
+      "doc_530c6659f56e_p004_0030",
+      "doc_89fc474c3fe9_p003_0037"
+    ]
+  },
+  {
+    "id": "T16",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "方法与参数依据",
+    "q": "核图割（Kernel Graph Cut, KGC）如何适应高分辨率 SAR 影像 Gamma 统计分布并配合逆距离变换实现冰水与浮冰提取？",
+    "expected_any_of": [
+      [
+        "Hwang 等 (2017a)"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ],
+      [
+        "Wang",
+        "2023"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Hwang",
+        "2022"
+      ],
+      [
+        "Wang",
+        "2023"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_b8b541d7b22f_p002_0022",
+      "doc_b8b541d7b22f_p012_0113",
+      "doc_61dc1814c943_p004_0042",
+      "doc_846f3e1b08a7_p003_0031"
+    ],
+    "partial_chunk_ids": [
+      "doc_b8b541d7b22f_p014_0128",
+      "doc_61dc1814c943_p004_0045",
+      "doc_530c6659f56e_p003_0022",
+      "doc_846f3e1b08a7_p003_0033",
+      "doc_89fc474c3fe9_p005_0049",
+      "doc_89fc474c3fe9_p007_0080"
+    ]
+  },
+  {
+    "id": "T11",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "中文学位论文中如何利用凹点角点（CTAR）几何约束画线或 Sentinel-1 纹理特征分离北极海冰与浮冰？",
+    "expected_any_of": [
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "北极海冰边缘区",
+        "浮冰尺寸"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "基于卫星遥感",
+        "浮冰尺寸"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_aa70a3c737ac_p028_0068",
+      "doc_cafefa3e4f14_p062_0184",
+      "doc_cafefa3e4f14_p066_0194"
+    ],
+    "partial_chunk_ids": [
+      "doc_415414e5a3ff_p004_0031",
+      "doc_3d7ff92c8cb7_p004_0032",
+      "doc_aa70a3c737ac_p022_0056",
+      "doc_aa70a3c737ac_p055_0118",
+      "doc_ee0408ff1150_p014_0034",
+      "doc_ee0408ff1150_p015_0035"
+    ]
+  },
+  {
+    "id": "T17",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "光学图像阈值分割中融池或阴影导致的极小伪浮冰（artifact floes）如何影响双对数分布形态？",
+    "expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Passerotti",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Chai",
+        "2021"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p004_0041",
+      "doc_d0b0c63d848f_p005_0047",
+      "doc_d0b0c63d848f_p006_0059",
+      "doc_71efab5add0c_p020_0160"
+    ],
+    "partial_chunk_ids": [
+      "doc_b8b541d7b22f_p019_0164",
+      "doc_6b47a26dca1c_p004_0033",
+      "doc_71efab5add0c_p014_0127",
+      "doc_71efab5add0c_p018_0153",
+      "doc_aa70a3c737ac_p027_0067",
+      "doc_aa70a3c737ac_p038_0088",
+      "doc_c1573ef6b81c_p039_0116",
+      "doc_0b7628dec4a6_p048_0135"
+    ]
+  },
+  {
+    "id": "T18",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "深度学习冰水或浮冰分割模型对比实验表格中，文献通常使用哪些精度评价指标来评估边界与整体分割效果？",
+    "expected_any_of": [
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Yang",
+        "2026"
+      ],
+      [
+        "Nagi",
+        "2021"
+      ],
+      [
+        "Zhang",
+        "2023"
+      ],
+      [
+        "Chai",
+        "2021"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_89fc474c3fe9_p008_0089",
+      "doc_89fc474c3fe9_p015_0143",
+      "doc_aa70a3c737ac_p031_0075"
+    ],
+    "partial_chunk_ids": [
+      "doc_c6bc98aeb0fd_p010_0094"
+    ]
+  },
+  {
+    "id": "T19",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "实验验证与边界惯例",
+    "q": "如何利用卫星测高（altimetry）弦长观测反演海冰浮冰尺寸分布并与气候模式开展对比验证？",
+    "expected_any_of": [
+      [
+        "Horvat",
+        "2019"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Horvat",
+        "2019"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_88fa700615e5_p009_0097",
+      "doc_88fa700615e5_p010_0106",
+      "doc_88fa700615e5_p011_0114"
+    ],
+    "partial_chunk_ids": [
+      "doc_3549990c9f37_p004_0030",
+      "doc_415414e5a3ff_p008_0054",
+      "doc_aa70a3c737ac_p055_0119",
+      "doc_0b7628dec4a6_p032_0101"
+    ]
+  },
+  {
+    "id": "T01",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "除了单一幂律，文献中在受限观测条件下还使用了哪些截断威布尔、上截断幂律或对数正态分布来拟合 FSD？",
+    "expected_any_of": [
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Stern",
+        "2018"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_6b47a26dca1c_p006_0042",
+      "doc_6b47a26dca1c_p009_0060",
+      "doc_48c0cc8caf1d_p008_0079",
+      "doc_c9ba0f5e7f39_p007_0048",
+      "doc_0b7628dec4a6_p069_0190",
+      "doc_0b7628dec4a6_p080_0223"
+    ],
+    "partial_chunk_ids": [
+      "doc_84f74a27553b_p016_0155",
+      "doc_6b47a26dca1c_p009_0056",
+      "doc_48c0cc8caf1d_p012_0122",
+      "doc_3d7ff92c8cb7_p013_0103",
+      "doc_0b7628dec4a6_p069_0191"
+    ]
+  },
+  {
+    "id": "T07",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "形态学迭代腐蚀与膨胀（erosion-expansion）在大尺度 MODIS 或高分光学影像中如何断开接触浮冰并恢复尺寸？",
+    "expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李钦岚",
+        "2017"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Stern",
+        "2018"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_df4e0123a160_p002_0022",
+      "doc_df4e0123a160_p004_0033",
+      "doc_d0b0c63d848f_p004_0029",
+      "doc_3d7ff92c8cb7_p005_0043",
+      "doc_0b7628dec4a6_p047_0134",
+      "doc_ee0408ff1150_p040_0095",
+      "doc_ee0408ff1150_p065_0155",
+      "doc_cafefa3e4f14_p052_0157"
+    ],
+    "partial_chunk_ids": [
+      "doc_197078948a96_p003_0026",
+      "doc_aa70a3c737ac_p014_0034",
+      "doc_c1573ef6b81c_p041_0122",
+      "doc_ee0408ff1150_p034_0079",
+      "doc_cafefa3e4f14_p052_0158"
+    ]
+  },
+  {
+    "id": "T20",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "海冰浮冰尺寸与厚度联合分布（FSTD）的连续预报理论模型是如何构建破碎、生长与融化演变方程的？",
+    "expected_any_of": [
+      [
+        "Horvat",
+        "2019"
+      ],
+      [
+        "Horvat",
+        "2015"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ],
+      [
+        "Zhang 等 (2015)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Horvat",
+        "2015"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ],
+      [
+        "Zhang",
+        "2015"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_88fa700615e5_p009_0098",
+      "doc_0a4fb7d98e54_p004_0037",
+      "doc_0a4fb7d98e54_p004_0041",
+      "doc_0a4fb7d98e54_p007_0065",
+      "doc_dd7154e6603d_p001_0001",
+      "doc_dd7154e6603d_p002_0022"
+    ],
+    "partial_chunk_ids": [
+      "doc_84f74a27553b_p001_0001",
+      "doc_48aa17c85992_p002_0014",
+      "doc_aa70a3c737ac_p012_0029",
+      "doc_0b7628dec4a6_p032_0099"
+    ]
+  },
+  {
+    "id": "T21",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "概念与统计证据核查",
+    "q": "高分子随机几何 Voronoi 模型与周向裂纹图像分析技术如何共同刻画浮冰破碎几何与形状无序度？",
+    "expected_any_of": [
+      [
+        "Cai",
+        "2022"
+      ],
+      [
+        "Gherardi",
+        "2015"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Gherardi",
+        "2015"
+      ],
+      [
+        "Cai",
+        "2022"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_8aa48886d208_p011_0067",
+      "doc_ec50885d752c_p009_0079",
+      "doc_ec50885d752c_p009_0081"
+    ],
+    "partial_chunk_ids": [
+      "doc_8aa48886d208_p004_0032",
+      "doc_8aa48886d208_p004_0034",
+      "doc_ec50885d752c_p009_0082",
+      "doc_aa70a3c737ac_p055_0118",
+      "doc_c1573ef6b81c_p072_0204",
+      "doc_0b7628dec4a6_p056_0159"
+    ]
+  },
+  {
+    "id": "T08",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "侧向融化为什么会不成比例地加速消耗小尺寸浮冰，并使夏末 FSD 曲线在小尺寸端偏离幂律？",
+    "expected_any_of": [
+      [
+        "Toyota",
+        "2025"
+      ],
+      [
+        "Horvat",
+        "2017"
+      ],
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Perovich",
+        "2014"
+      ],
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "Bateson",
+        "2020"
+      ],
+      [
+        "Toyota",
+        "2025"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_84f74a27553b_p009_0081",
+      "doc_84f74a27553b_p009_0076",
+      "doc_c9ba0f5e7f39_p008_0065",
+      "doc_c1573ef6b81c_p014_0055",
+      "doc_0b7628dec4a6_p072_0198"
+    ],
+    "partial_chunk_ids": [
+      "doc_d0b0c63d848f_p009_0097",
+      "doc_84f74a27553b_p010_0086",
+      "doc_48aa17c85992_p014_0110",
+      "doc_c9ba0f5e7f39_p001_0006",
+      "doc_c9ba0f5e7f39_p007_0049",
+      "doc_0b7628dec4a6_p072_0197",
+      "doc_cafefa3e4f14_p054_0163"
+    ]
+  },
+  {
+    "id": "T09",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "在秋季海冰重冻结阶段，碎冰通过焊合（welding）与基质冻结如何重塑浮冰尺寸分布及海冰模式预测？",
+    "expected_any_of": [
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Bateson",
+        "2020"
+      ],
+      [
+        "Roach",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Bateson",
+        "2020"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_909dac270d49_p008_0098",
+      "doc_909dac270d49_p008_0096",
+      "doc_48aa17c85992_p005_0035",
+      "doc_48aa17c85992_p008_0068",
+      "doc_48aa17c85992_p011_0081",
+      "doc_846f3e1b08a7_p013_0118"
+    ],
+    "partial_chunk_ids": [
+      "doc_197078948a96_p001_0004",
+      "doc_fd0eae8a006d_p021_0202",
+      "doc_666fdc931de5_p020_0175",
+      "doc_666fdc931de5_p020_0174",
+      "doc_61dc1814c943_p020_0193",
+      "doc_846f3e1b08a7_p008_0086",
+      "doc_846f3e1b08a7_p013_0123",
+      "doc_aa70a3c737ac_p015_0040"
+    ]
+  },
+  {
+    "id": "T10",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "耦合气候与海冰模式（如 CICE、neXtSIM）中的波致破碎或 FSD 参数化方案与卫星观测之间存在哪些偏差？",
+    "expected_any_of": [
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Bateson",
+        "2022"
+      ],
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "Williams",
+        "2017"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "Bateson",
+        "2020"
+      ],
+      [
+        "Bateson",
+        "2022"
+      ],
+      [
+        "Wang",
+        "2023"
+      ],
+      [
+        "Williams",
+        "2017"
+      ],
+      [
+        "Boutin",
+        "2020"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_fd0eae8a006d_p001_0005",
+      "doc_fd0eae8a006d_p013_0140",
+      "doc_fd0eae8a006d_p023_0229",
+      "doc_846f3e1b08a7_p013_0124"
+    ],
+    "partial_chunk_ids": [
+      "doc_415414e5a3ff_p003_0017",
+      "doc_c9b3db0fe29d_p001_0004",
+      "doc_48aa17c85992_p007_0057",
+      "doc_1d08a3767f51_p007_0066",
+      "doc_89fc474c3fe9_p001_0001",
+      "doc_aa70a3c737ac_p011_0025"
+    ]
+  },
+  {
+    "id": "T12",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "多篇场景与机制分析",
+    "q": "基于二十年以上波弗特海长期 MODIS 卫星观测，海冰浮冰尺寸分布的幂律指数在春季到秋季呈现怎样的季节性变化？",
+    "expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Stern 等 (2018a)"
+      ],
+      [
+        "Stern 等 (2018b)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Buckley",
+        "2024"
+      ],
+      [
+        "Stern",
+        "2018"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_df4e0123a160_p011_0098",
+      "doc_3d7ff92c8cb7_p008_0069"
+    ],
+    "partial_chunk_ids": [
+      "doc_df4e0123a160_p008_0073",
+      "doc_48c0cc8caf1d_p001_0004",
+      "doc_3d7ff92c8cb7_p008_0070",
+      "doc_aa70a3c737ac_p015_0040",
+      "doc_aa70a3c737ac_p054_0117",
+      "doc_0b7628dec4a6_p031_0098"
+    ]
+  },
+  {
+    "id": "T06",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "船舶尾波引发的海冰破碎航拍观测与南极边缘冰区浮冰漂移和形变对比遵循什么统计口径？",
+    "expected_any_of": [
+      [
+        "Dumas-Lefebvre",
+        "2023"
+      ],
+      [
+        "Toyota",
+        "2016"
+      ],
+      [
+        "Womack",
+        "2024"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Dumas-Lefebvre",
+        "2023"
+      ],
+      [
+        "Womack",
+        "2024"
+      ],
+      [
+        "Toyota",
+        "2016"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_9d9b973292b3_p010_0095",
+      "doc_9d9b973292b3_p013_0137",
+      "doc_bae60bdde78e_p001_0003"
+    ],
+    "partial_chunk_ids": [
+      "doc_19643c3cb61a_p001_0002",
+      "doc_f1810b1fa038_p001_0001",
+      "doc_151ea8f5f447_p026_0094",
+      "doc_bae60bdde78e_p017_0193",
+      "doc_aa70a3c737ac_p041_0094",
+      "doc_c1573ef6b81c_p071_0202"
+    ]
+  },
+  {
+    "id": "T22",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "融池形态学填充与阈值双阶分类在处理夏季低对比度高分辨率光学海冰影像中起到什么作用？",
+    "expected_any_of": [
+      [
+        "Chai",
+        "2021"
+      ],
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "北极海冰边缘区浮冰尺寸提取算法与时空变化特征分析"
+      ],
+      [
+        "李宗幸",
+        "基于卫星遥感"
+      ],
+      [
+        "李伟",
+        "2019"
+      ],
+      [
+        "罗丽程",
+        "2018"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Li",
+        "2024"
+      ],
+      [
+        "Denton",
+        "2022"
+      ],
+      [
+        "Chai",
+        "2021"
+      ],
+      [
+        "李伟",
+        "2019"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_d0b0c63d848f_p005_0047",
+      "doc_6b47a26dca1c_p004_0033",
+      "doc_6b47a26dca1c_p004_0030",
+      "doc_aa70a3c737ac_p027_0067",
+      "doc_c1573ef6b81c_p042_0123",
+      "doc_0b7628dec4a6_p048_0135",
+      "doc_0b7628dec4a6_p050_0144",
+      "doc_cafefa3e4f14_p052_0158"
+    ],
+    "partial_chunk_ids": [
+      "doc_c0001414b5ce_p002_0020",
+      "doc_c0001414b5ce_p002_0021",
+      "doc_d0b0c63d848f_p004_0034",
+      "doc_6b47a26dca1c_p004_0029",
+      "doc_c6bc98aeb0fd_p015_0128",
+      "doc_c6bc98aeb0fd_p015_0129",
+      "doc_c1573ef6b81c_p039_0116",
+      "doc_c1573ef6b81c_p041_0121"
+    ]
+  },
+  {
+    "id": "T23",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "基于拉格朗日海冰群连续追踪多个时相 SAR 影像时，文献如何规范描述破碎前后时序演变对比？",
+    "expected_any_of": [
+      [
+        "Arntsen",
+        "2015"
+      ],
+      [
+        "Hutter",
+        "2026"
+      ],
+      [
+        "Hwang 等 (2017b)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Hwang",
+        "2017"
+      ],
+      [
+        "Hutter",
+        "2026"
+      ],
+      [
+        "Arntsen",
+        "2015"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_201c125e3f42_p003_0020",
+      "doc_415414e5a3ff_p003_0017",
+      "doc_415414e5a3ff_p003_0020"
+    ],
+    "partial_chunk_ids": [
+      "doc_201c125e3f42_p002_0012",
+      "doc_df4e0123a160_p009_0085",
+      "doc_61dc1814c943_p004_0039",
+      "doc_bae60bdde78e_p002_0025",
+      "doc_aa70a3c737ac_p046_0104",
+      "doc_c1573ef6b81c_p071_0202",
+      "doc_cafefa3e4f14_p004_0004"
+    ]
+  },
+  {
+    "id": "T24",
+    "split": "test",
+    "has_author_hint": false,
+    "category": "数据口径与写作规范",
+    "q": "海洋波浪与海冰耦合反馈过程在 CICE 或波-冰耦合模式中通过哪些参数化机制影响海冰热力学融化？",
+    "expected_any_of": [
+      [
+        "Bateson",
+        "2022"
+      ],
+      [
+        "Bennetts",
+        "2017"
+      ],
+      [
+        "Boutin",
+        "2020"
+      ],
+      [
+        "Horvat (2022)"
+      ],
+      [
+        "Horvat和Roach (2022)"
+      ],
+      [
+        "Roach",
+        "2018"
+      ],
+      [
+        "Williams",
+        "2017"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Horvat",
+        "2022"
+      ],
+      [
+        "Boutin",
+        "2020"
+      ],
+      [
+        "Williams",
+        "2017"
+      ],
+      [
+        "Bennetts",
+        "2017"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_fd0eae8a006d_p003_0032",
+      "doc_cbcb891fa5a1_p005_0055",
+      "doc_cbcb891fa5a1_p005_0053",
+      "doc_666fdc931de5_p001_0003",
+      "doc_666fdc931de5_p012_0116",
+      "doc_666fdc931de5_p020_0174",
+      "doc_48aa17c85992_p012_0091",
+      "doc_1d08a3767f51_p017_0163"
+    ],
+    "partial_chunk_ids": [
+      "doc_3549990c9f37_p001_0003",
+      "doc_3549990c9f37_p008_0063",
+      "doc_922d31ddf756_p007_0064",
+      "doc_922d31ddf756_p008_0075",
+      "doc_48aa17c85992_p013_0104",
+      "doc_846f3e1b08a7_p004_0044",
+      "doc_1d08a3767f51_p001_0009",
+      "doc_1d08a3767f51_p002_0016",
+      "doc_aa70a3c737ac_p011_0027",
+      "doc_c1573ef6b81c_p046_0130",
+      "doc_c1573ef6b81c_p082_0235"
+    ]
+  },
+  {
+    "id": "T13",
+    "split": "test",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "WIFF1.0 混合机器学习波致海冰断裂参数化方案是如何取代显式数值求解并嵌入海冰模式的？",
+    "expected_any_of": [
+      [
+        "Horvat (2022)"
+      ],
+      [
+        "Horvat和Roach (2022)"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Horvat",
+        "2022"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_3549990c9f37_p008_0063",
+      "doc_922d31ddf756_p010_0095"
+    ],
+    "partial_chunk_ids": [
+      "doc_fd0eae8a006d_p022_0214",
+      "doc_922d31ddf756_p004_0048",
+      "doc_922d31ddf756_p008_0078"
+    ]
+  },
+  {
+    "id": "T14",
+    "split": "test",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "FloeD2-Net 的双分支多尺度去噪设计在 Sentinel-1 SAR 浮冰提取中如何保留微弱边界信息？",
+    "expected_any_of": [
+      [
+        "Yang",
+        "2026"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Yang",
+        "2026"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_89fc474c3fe9_p001_0002",
+      "doc_89fc474c3fe9_p011_0115",
+      "doc_89fc474c3fe9_p013_0126",
+      "doc_89fc474c3fe9_p015_0140"
+    ],
+    "partial_chunk_ids": [
+      "doc_61dc1814c943_p004_0045",
+      "doc_89fc474c3fe9_p002_0025",
+      "doc_89fc474c3fe9_p003_0032",
+      "doc_89fc474c3fe9_p006_0067",
+      "doc_89fc474c3fe9_p014_0131",
+      "doc_cafefa3e4f14_p070_0200"
+    ]
+  },
+  {
+    "id": "T15",
+    "split": "test",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "Rothrock 和 Thorndike 1984 中如何推导平均卡尺直径与浮冰数量密度、面积分数的分布关系？",
+    "expected_any_of": [
+      [
+        "Rothrock",
+        "1984"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Rothrock",
+        "1984"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_31758b4b68c2_p008_0058",
+      "doc_31758b4b68c2_p010_0075"
+    ],
+    "partial_chunk_ids": [
+      "doc_88fa700615e5_p002_0018",
+      "doc_0a4fb7d98e54_p002_0018",
+      "doc_415414e5a3ff_p010_0068",
+      "doc_f1810b1fa038_p001_0008",
+      "doc_48aa17c85992_p003_0023",
+      "doc_48c0cc8caf1d_p007_0068",
+      "doc_7ab231047a07_p010_0029",
+      "doc_aa70a3c737ac_p011_0027",
+      "doc_0b7628dec4a6_p031_0096"
+    ]
+  },
+  {
+    "id": "T25",
+    "split": "test",
+    "has_author_hint": true,
+    "category": "特定文献精准核查",
+    "q": "Bateson 等 2022 关于海冰浮冰尺寸分布对泛北极海冰质量、局部冰量及所需模式复杂度的主要结论是什么？",
+    "expected_any_of": [
+      [
+        "Bateson",
+        "2022"
+      ]
+    ],
+    "original_expected_any_of": [
+      [
+        "Bateson",
+        "2022"
+      ]
+    ],
+    "expected_chunk_ids": [
+      "doc_fd0eae8a006d_p023_0231"
+    ],
+    "partial_chunk_ids": [
+      "doc_fd0eae8a006d_p003_0037"
+    ]
+  }
+]
