@@ -1,20 +1,20 @@
-# ScholarAgent 全链路工程与端到端评测报告
+# ScholarAgent 评测报告
 
-## 一、数据底座与多模态解析质量金字塔（54 篇真实学术语料）
+## 一、PDF 解析与切片质量统计（54 篇真实学术语料）
 
 - **入库文献数**：`54`（`paper_ids_preserved=True`）
-- **Parent / Searchable Chunks / SQLite Exact Vectors**：`2042` / `7158` / `7158`
-- **图表资产（Figure / Table / Table Chunks）**：`490` / `131` / `162`
-- **领域档案 / 引文图谱边**：`54` / `356`
-- **Front matter 占比 / 脏页眉数**：`0.14%` / `0`（目标 `< 1.5%` & `0`）
-- **Introduction 占比**：`17.78%`（目标 `10%–25%`）
-- **粘连词残余率**：`0.0%`（目标 `< 0.5%`）
-- **<80 字碎块率**：`0.27%`（目标 `< 3%`）
-- **预存 BBox 坐标覆盖率**：`100.0%`（目标 `>= 98%`）
-- **Table I 结构化表格块（Yang 2026 总数 / 已绑题注 / Nagi 2021）**：`7` / `7` / `7`
+- **父段落 / 可检索子切片 / SQLite 向量数**：`2042` / `7158` / `7158`
+- **图表资产（插图 / 表格 / 表格切片）**：`490` / `131` / `162`
+- **论文摘要档案 / 库内引文边**：`54` / `356`
+- **Front matter 占比 / 脏页眉数**：`0.14%` / `0`
+- **Introduction 占比**：`17.78%`
+- **常见粘连词残余率（针对预设 14 词表复检）**：`0.0%`
+- **<80 字碎块率**：`0.27%`
+- **预存 BBox 坐标覆盖率**：`100.0%`
+- **表格切片抽查（Yang 2026 总数 / 已绑题注 / Nagi 2021）**：`7` / `7` / `7`
 - **李钦岚 (2017) 乱码符号（■）残余**：`0`
 
-## 二、PDF 原页高亮与资产接口实测（20 分层样本）
+## 二、PDF 原页高亮与资产接口抽测（20 分层样本）
 
 - **20 样本跨 17 篇文献 `/highlight-boxes?chunk_id=...` 命中率**：`20/20`（`100.0%`；纯文本 PyMuPDF 搜索兜底命中率 `20/20` = `100.0%`）
 - **BibTeX / Assets 烟雾测试**：`has_bibtex=True`, `Yang assets=14`, `李钦岚 assets=25`
@@ -67,7 +67,7 @@
 - **Dev**：`Chunk-Hit@5(G2)=18/24`, `Chunk-MRR@5=0.6319`, `Chunk-nDCG@5=0.4705`, `Doc-Hit@5=20/24`, `No-Hint=16/20`, `Doc-MRR@5=0.7708`, `CompleteEvidence=38.9%`
 - **Test**：`Chunk-Hit@5(G2)=20/24`, `Chunk-MRR@5=0.5868`, `Chunk-nDCG@5=0.4938`, `Doc-Hit@5=23/24`, `No-Hint=19/20`, `Doc-MRR@5=0.9062`, `CompleteEvidence=57.4%`
 
-## 四、9 组真实多轮 ScholarAgent 与记忆/护栏脚本实测（Live DeepSeek API）
+## 四、9 类端到端功能验收场景（Live DeepSeek API）
 
 | 脚本 ID | 结果 | 关键观测 |
 |---|---|---|
@@ -81,14 +81,14 @@
 | `S8_OOD_NON_REGEX` | ✅ PASS | evidence_cnt=0, intent=refuse, answer_preview=抱歉，当前文献库暂无足够一手依据：用户请求为通用算法编程任务（用 Python 编写快速排序并分析时间复杂度），完全脱离当前海冰/极地遥感文献库（54 篇 SAR 浮冰分割、海冰遥感相关论文）的范畴。按工具使用规范第 4 条，此类通用算法代码与无关常识内容严禁强答或编写代码，须立即拒答。 |
 | `S9_IN_DOMAIN_UNANSWERABLE` | ✅ PASS | no_fake_hp=True, answer_preview=当前文献原文未提及 FloeD2-Net 训练时使用的具体 dropout 比率和 random seed 数值。  在已核验的 Yang 等 (2026) 原文片段中，Methods 部分仅涉及数据源与预处理（Sentinel-1 SAR 影像、SIC/SIA/SIT 辅助数据、SNAP 预处理流程）[1][2]、多尺度图像去噪模块（含 L0 平滑参数 $ |
 
-## 五、6 句对抗草稿引用核查 + Deep-Check NLI 实测
+## 五、6 句草稿引用核查与 LLM 事实复核测试
 
 - **Audit Summary**: `{"totalSentences": 6, "supportedOwn": 6, "secondaryCiteRisk": 0, "weakEvidence": 0}`
-- **Adversarial NLI Accuracy**: `6/6`
-- **Deep-Check NLI**: `[{"index": 1, "factStatus": "entailed", "factDetail": "原文称FloeD2-Net二值mIoU达97.57%，分割精度明显提升"}, {"index": 2, "factStatus": "entailed", "factDetail": "原文明确结合空间域斑点滤波与超像素，并采用双分支融合框架"}, {"index": 3, "factStatus": "entailed", "factDetail": "Clauset等主张用最大似然估计拟合幂律分布"}, {"index": 4, "factStatus": "contradicted", "factDetail": "原文用最小化分布距离选xmin并做拟合优度检验，非人工目视"}, {"index": 5, "factStatus": "contradicted", "factDetail": "原文FloeD2-Net二值mIoU为97.57%，非42.1%"}, {"index": 6, "factStatus": "contradicted", "factDetail": "原文模型明确使用Conv-CRF，与“未使用”相反"}]`
+- **Fact Check Accuracy**: `6/6`
+- **Deep-Check Details**: `[{"index": 1, "factStatus": "entailed", "factDetail": "原文称FloeD2-Net二值mIoU达97.57%，分割精度明显提升"}, {"index": 2, "factStatus": "entailed", "factDetail": "原文明确结合空间域斑点滤波与超像素，并采用双分支融合框架"}, {"index": 3, "factStatus": "entailed", "factDetail": "Clauset等主张用最大似然估计拟合幂律分布"}, {"index": 4, "factStatus": "contradicted", "factDetail": "原文用最小化分布距离选xmin并做拟合优度检验，非人工目视"}, {"index": 5, "factStatus": "contradicted", "factDetail": "原文FloeD2-Net二值mIoU为97.57%，非42.1%"}, {"index": 6, "factStatus": "contradicted", "factDetail": "原文模型明确使用Conv-CRF，与“未使用”相反"}]`
 
-## 六、全链路遥测（`/api/system/traces`）与清理后数据库核验
+## 六、请求耗时、服务端缓存与清理后数据库核验
 
-- **Trace Summary (含规则护栏全请求)**: `{"count": 10, "p50_ms": 7802.1, "p95_ms": 15534.8, "cache_hit_rate": 0.2751, "total_cost_cny": 0.2463}`
+- **Trace Summary (含规则护栏全请求，cache_hit_rate 为 DeepSeek 服务端自动前缀缓存)**: `{"count": 10, "p50_ms": 7802.1, "p95_ms": 15534.8, "cache_hit_rate": 0.2751, "total_cost_cny": 0.2463}`
 - **LLM Agent Active Summary (仅统计真实调用 LLM 的多步问答)**: `{"llm_trace_count": 8, "p50_ms": 11856.7, "p95_ms": 15534.8, "avg_cost_cny": 0.0308, "total_cost_cny": 0.2463}`
 - **清理后 SQLite 表行数**: `{"papers": 54, "parents": 2042, "chunks": 7796, "paper_assets": 621, "paper_profiles": 54, "paper_citations": 356, "sessions": 0, "messages": 0, "pa_chat_sessions": 1, "pa_chat_messages": 2}`
