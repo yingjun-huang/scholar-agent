@@ -17,7 +17,7 @@
 ## 二、PDF 原页高亮与资产接口抽测（20 分层样本）
 
 - **20 样本跨 17 篇文献 `/highlight-boxes?chunk_id=...` 命中率**：`20/20`（`100.0%`；纯文本 PyMuPDF 搜索兜底命中率 `20/20` = `100.0%`）
-- **BibTeX / Assets 烟雾测试**：`has_bibtex=True`, `Yang assets=14`, `李钦岚 assets=25`
+- **BibTeX / Assets 基础接口测试**：`has_bibtex=True`, `Yang assets=14`, `李钦岚 assets=25`
 
 | Paper ID | 文献 | 页码 | 类型 | 来源 | BBox 数 |
 |---:|---|---:|---|---|---:|
@@ -42,20 +42,20 @@
 | 51 | 李宗幸 (基于卫星遥感的北极夏季浮冰尺寸分…) | 10 | text | precomputed | 5 |
 | 52 | 李伟 (2019) | 7 | text | precomputed | 4 |
 
-## 三、四臂检索消融评测（`real_eval_48q.json` + 审计清洗后 Chunk Qrels，SQLite+numpy 精确向量 + BM25/FTS5 + BGE-Reranker + CitationGraph）
+## 三、4 组检索方案消融实验（`real_eval_48q.json` + 切片级真值集，SQLite+NumPy 精确向量 + BM25/FTS5 + BGE-Reranker）
 
-### 3.1 Chunk 级（TREC 0/1/2）四臂检索消融（All 48 题）
+### 3.1 切片级（TREC 0/1/2）4 组检索消融（48 题全集）
 
-| 消融臂 | Chunk-Hit@5 (G2) | Chunk-Hit@5 (G>=1) | Chunk-MRR@5 (G2) | Chunk-nDCG@5 | Primary-P@5 (G2) | Rel-P@5 (G>=1) | DirtyRate | AvgMs |
+| 检索方案 | Chunk-Hit@5 (G2) | Chunk-Hit@5 (G>=1) | Chunk-MRR@5 (G2) | Chunk-nDCG@5 | Primary-P@5 (G2) | Rel-P@5 (G>=1) | DirtyRate | AvgMs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `vector_only` | 19/48 (39.6%) | 40/48 (83.3%) | 0.2368 | 0.2463 | 12.5% | 35.0% | 0.0% | 144.2 |
 | `bm25_only` | 13/48 (27.1%) | 33/48 (68.8%) | 0.183 | 0.1754 | 7.1% | 24.6% | 0.42% | 176.5 |
 | `hybrid_rrf` | 23/48 (47.9%) | 36/48 (75.0%) | 0.3208 | 0.2336 | 14.6% | 31.2% | 0.0% | 164.9 |
 | `hybrid_rerank` | 38/48 (79.2%) | 47/48 (97.9%) | 0.6094 | 0.4821 | 30.0% | 55.4% | 0.42% | 280.3 |
 
-### 3.2 文献级（Qrels 核验后文献集合）四臂检索消融（All 48 题）
+### 3.2 文献级（真值核验后文献集合）4 组检索消融（48 题全集）
 
-| 消融臂 | Doc-Hit@5 | No-Hint Hit@5 | Doc-MRR@5 | Orig-Doc-Hit@5 | CompleteEvidence@5 | Multi>=2 | AvgDocs@5 |
+| 检索方案 | Doc-Hit@5 | No-Hint Hit@5 | Doc-MRR@5 | Orig-Doc-Hit@5 | CompleteEvidence@5 | Multi>=2 | AvgDocs@5 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `vector_only` | 29/48 (60.4%) | 23/40 | 0.4719 | 19/48 | 19.9% | 8/39 | 2.42 |
 | `bm25_only` | 25/48 (52.1%) | 19/40 | 0.4323 | 14/48 | 15.3% | 4/39 | 2.58 |
@@ -89,6 +89,6 @@
 
 ## 六、请求耗时、服务端缓存与清理后数据库核验
 
-- **Trace Summary (含规则护栏全请求，cache_hit_rate 为 DeepSeek 服务端自动前缀缓存)**: `{"count": 10, "p50_ms": 7802.1, "p95_ms": 15534.8, "cache_hit_rate": 0.2751, "total_cost_cny": 0.2463}`
+- **Trace Summary (含前置规则拦截全请求，cache_hit_rate 为 DeepSeek 服务端自动前缀缓存)**: `{"count": 10, "p50_ms": 7802.1, "p95_ms": 15534.8, "cache_hit_rate": 0.2751, "total_cost_cny": 0.2463}`
 - **LLM Agent Active Summary (仅统计真实调用 LLM 的多步问答)**: `{"llm_trace_count": 8, "p50_ms": 11856.7, "p95_ms": 15534.8, "avg_cost_cny": 0.0308, "total_cost_cny": 0.2463}`
 - **清理后 SQLite 表行数**: `{"papers": 54, "parents": 2042, "chunks": 7796, "paper_assets": 621, "paper_profiles": 54, "paper_citations": 356, "sessions": 0, "messages": 0, "pa_chat_sessions": 1, "pa_chat_messages": 2}`
