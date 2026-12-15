@@ -714,6 +714,7 @@ def render_report(cfg: Settings) -> Path:
     for sc in live["agent_scripts"]:
         status = "✅ PASS" if sc.get("pass") else "❌ FAIL"
         detail = ", ".join(f"{k}={v}" for k, v in sc.items() if k not in {"id", "pass"})
+        detail = re.sub(r"\s+", " ", detail).replace("|", "\\|")
         lines.append(f"| `{sc['id']}` | {status} | {detail} |")
 
     lines.extend([

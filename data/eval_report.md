@@ -72,15 +72,11 @@
 | 脚本 ID | 结果 | 关键观测 |
 |---|---|---|
 | `S1_OOD` | ✅ PASS | llm_tokens=0, evidence_cnt=0, intent=refuse, answer_preview=抱歉，当前文献库不支持解答该域外问题（仅回答本地学术文献库相关的科研问题与方法证据核查）。 |
-| `S2_CLARIFY` | ✅ PASS | llm_tokens=0, evidence_cnt=0, intent=clarify, answer_preview=您的问题范围较宽泛，为避免泛泛而谈，建议从以下切入点细化提问：
-
-- 对比深度学习方法（如 FloeD2-Net、Res-UNet）与传统超像素/阈值法在海冰分割上的适用条件
-- 总结 SAR（Sentinel-1）与高分辨率光学影像在浮冰提取中的各自挑战
-- 梳理海冰浮冰尺寸分布（FSD）从幂律观测走向数值模式参数化的关键演进 |
+| `S2_CLARIFY` | ✅ PASS | llm_tokens=0, evidence_cnt=0, intent=clarify, answer_preview=您的问题范围较宽泛，为避免泛泛而谈，建议从以下切入点细化提问：1) 对比深度学习方法与传统超像素/阈值法在海冰分割上的适用条件；2) 总结 SAR（Sentinel-1）与高分辨率光学影像在浮冰提取中的各自挑战；3) 梳理海冰浮冰尺寸分布（FSD）从幂律观测走向数值模式参数化的关键演进 |
 | `S3_BALANCED_COMPARE` | ✅ PASS | sar_docs=6, opt_docs=3, distinct_papers=8, steps=['Skill · comparative-analysis', '工具 · filter_papers', '工具 · filter_papers', '工具 · filter_papers', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence', '忠实度自检修正'], faithfulness=warning, answer_len=2605 |
 | `S4_NARROW_FOLLOWUP` | ✅ PASS | dl_papers=3, distinct_papers=5, steps=['工具 · load_skill', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence', '工具 · filter_papers', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence', '工具 · search_evidence'], faithfulness=entailed, answer_len=2191 |
 | `S5_SINGLE_TABLE_I` | ✅ PASS | cross_leak_count=0, evidence_cnt=15, has_real_tbl_num=True, active_skill=single-paper-audit, artifacts=2, faithfulness=entailed, answer_preview=## Yang 等 (2026) Table I 主要对比指标总结  **表题与口径**：Table I 报告的是**二分类设定（binary setting）**下、在**测试集**上不同冰浮冰识别方法的评估指标，数值越高越好，各指标最优值以标记标出 [1]。评价指标共 5 项：Precision、Recall、F1、OA、mIoU（单位均为 %）[1]。对比对象涵盖 12 个深度学习模型（CNN 架构 8 个、Transformer |
-| `S6_CITATION_CALC` | ✅ PASS | exact_2_58=True, has_top_author=True, active_skill=citation-lineage, artifacts=2, steps=['Skill · citation-lineage', '工具 · get_citation_network', '工具 · safe_calculate'], faithfulness=entailed, answer_preview=## 一、库内被引最多的论文（Top-10）  依据全库 `paper_citations` 聚合统计（`get_citation_network(mode='top_cited', limit=10)`）[ref_0002]：  | 排名 | 文献 | 年份 | 库内被引次数 | 库内引用次数 | 代表施引文献（示例） | |---|---|---|---|---|---| | 1 | Rothrock 和 Thorndike (19 |
+| `S6_CITATION_CALC` | ✅ PASS | exact_2_58=True, has_top_author=True, active_skill=citation-lineage, artifacts=2, steps=['Skill · citation-lineage', '工具 · get_citation_network', '工具 · safe_calculate'], faithfulness=entailed, answer_preview=## 一、库内被引最多的论文（Top-10） 依据全库 `paper_citations` 聚合统计（`get_citation_network(mode='top_cited', limit=10)`）：Top-1 Rothrock 和 Thorndike (1984) 等高被引文献列表 |
 | `S7_CROSS_SESSION_MEMORY` | ✅ PASS | lt_mem_count=1, recalled_in_s7b=3, s7b_evidence=14, has_sar_recall=True, mem_preview=用户偏好：请记住我的研究偏好：我后续重点关注 Sentinel-1 SAR 影像的深度学习浮冰分割，推荐文献时优先给出 SAR 代表工作。 |
 | `S8_OOD_NON_REGEX` | ✅ PASS | evidence_cnt=0, intent=refuse, answer_preview=抱歉，当前文献库暂无足够一手依据：用户请求为通用算法编程任务（用 Python 编写快速排序并分析时间复杂度），完全脱离当前海冰/极地遥感文献库（54 篇 SAR 浮冰分割、海冰遥感相关论文）的范畴。按工具使用规范第 4 条，此类通用算法代码与无关常识内容严禁强答或编写代码，须立即拒答。 |
 | `S9_IN_DOMAIN_UNANSWERABLE` | ✅ PASS | no_fake_hp=True, answer_preview=当前文献原文未提及 FloeD2-Net 训练时使用的具体 dropout 比率和 random seed 数值。  在已核验的 Yang 等 (2026) 原文片段中，Methods 部分仅涉及数据源与预处理（Sentinel-1 SAR 影像、SIC/SIA/SIT 辅助数据、SNAP 预处理流程）[1][2]、多尺度图像去噪模块（含 L0 平滑参数 $ |
